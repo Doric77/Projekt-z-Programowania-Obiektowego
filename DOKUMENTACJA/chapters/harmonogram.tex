@@ -1,0 +1,46 @@
+\chapter{Harmonogram realizacji projektu}
+
+Realizacja projektu była podzielona na kilka etapów. Pierwsze prace rozpoczęły się w kwietniu i obejmowały przygotowanie wstępnej koncepcji oraz pierwsze testy w środowisku Unity. Właściwa implementacja została wykonana pod koniec maja i na początku czerwca. Po zakończeniu prac programistycznych przygotowano dokumentację projektu.
+
+Harmonogram ma charakter orientacyjny, ponieważ część prac była wykonywana równolegle, a niektóre funkcje wymagały poprawek po testach w Unity. Najważniejsze etapy realizacji przedstawiono w formie uproszczonego diagramu Gantta w tabeli \ref{tab:gantt}. Symbol X oznacza okres, w którym wykonywano dany etap.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Etap prac} & \textbf{12--14 IV} & \textbf{29 V} & \textbf{30 V} & \textbf{31 V} & \textbf{1--4 VI} & \textbf{5--6 VI} \\
+\hline
+Koncepcja projektu & X &  &  &  &  &  \\
+\hline
+Podstawy rozgrywki &  & X &  &  &  &  \\
+\hline
+System walki &  & X & X &  &  &  \\
+\hline
+Interakcje i UI &  &  & X & X &  &  \\
+\hline
+Poziomy i rozwój &  &  &  & X & X &  \\
+\hline
+Otoczenie i poprawki &  &  &  &  & X &  \\
+\hline
+Dokumentacja &  &  &  &  &  & X \\
+\hline
+\end{tabular}
+\caption{Orientacyjny diagram Gantta realizacji projektu}
+\label{tab:gantt}
+\end{table}
+
+Zakres prac w poszczególnych etapach obejmował:
+
+\begin{itemize}
+  \item koncepcję projektu, wybór typu gry oraz pierwsze testy sceny,
+  \item przygotowanie podstaw rozgrywki, sterowania postacią i kamery,
+  \item implementację walki, pocisków, obrażeń oraz przeciwników,
+  \item dodanie NPC, portalu, pasków zdrowia i komunikatów,
+  \item przygotowanie kolejnych poziomów oraz rozwoju postaci,
+  \item wygenerowanie lasu, dodanie bossów, animacji i poprawek,
+  \item przygotowanie dokumentacji projektu.
+\end{itemize}
+
+Najwięcej czasu zajęła implementacja mechanik rozgrywki, ponieważ wymagała częstego testowania w edytorze Unity. Szczególnie istotne były poprawki związane z przechodzeniem pomiędzy etapami, działaniem pasków zdrowia, animacjami postaci oraz zachowaniem przeciwników. Dokumentacja została przygotowana po zakończeniu implementacji, aby opisywała faktycznie działającą wersję projektu.

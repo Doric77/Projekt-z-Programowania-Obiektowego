@@ -1,0 +1,109 @@
+\chapter{Architektura i struktura aplikacji}
+
+\section{Ogólna architektura aplikacji}
+
+Projekt został wykonany w środowisku Unity 3D, dlatego jego architektura opiera się na scenach, obiektach gry oraz skryptach napisanych w języku C\#. Poszczególne elementy świata gry, takie jak gracz, przeciwnicy, NPC, portal, kamera czy obiekty otoczenia, są reprezentowane jako obiekty znajdujące się w scenach Unity. Zachowanie tych obiektów zostało zdefiniowane za pomocą skryptów przypisanych do odpowiednich komponentów.
+
+Zastosowana architektura nie jest klasycznym podziałem na warstwę frontend, backend i bazę danych, ponieważ projekt jest grą komputerową uruchamianą lokalnie. Zamiast tego zastosowano podział na moduły odpowiedzialne za konkretne mechaniki gry. Takie podejście ułatwia organizację kodu oraz pozwala rozwijać poszczególne elementy bez konieczności przebudowy całej aplikacji.
+
+\section{Podział projektu na warstwy i moduły}
+
+W projekcie można wyróżnić kilka głównych warstw funkcjonalnych. Pierwszą z nich jest warstwa scen i obiektów Unity, obejmująca menu główne, obozowisko, sceny walki, modele postaci, przeciwników oraz elementy otoczenia. Drugą warstwą jest logika rozgrywki, czyli skrypty odpowiedzialne za sterowanie postacią, atakowanie, zdrowie, zachowanie przeciwników i przechodzenie pomiędzy etapami.
+
+Kolejną warstwę stanowi interfejs użytkownika. Obejmuje on paski zdrowia widoczne nad postaciami, komunikaty pojawiające się w świecie gry oraz elementy menu. Ostatnią wyróżnioną warstwą jest zarządzanie postępem gry, realizowane między innymi przez klasę \texttt{GameManager}, która zlicza pokonanych przeciwników i odpowiada za odblokowanie kolejnego etapu.
+
+Najważniejsze moduły projektu to:
+\begin{itemize}
+  \item \texttt{PlayerController} -- sterowanie postacią gracza,
+  \item \texttt{AttackSystem} -- obsługa ataku dystansowego,
+  \item \texttt{PlayerHealth} oraz \texttt{HealthSystem} -- obsługa punktów zdrowia,
+  \item \texttt{HealthBar} -- prezentacja paska zdrowia nad postacią,
+  \item \texttt{EnemyFollow} -- zachowanie przeciwnika podążającego za graczem,
+  \item \texttt{BossShooter} -- atak dystansowy bossów,
+  \item \texttt{NPC} oraz \texttt{Portal} -- dialog i przejście z obozowiska do walki,
+  \item \texttt{GameManager} -- zarządzanie postępem poziomu,
+  \item \texttt{Level2Setup} oraz \texttt{Level3Setup} -- konfiguracja kolejnych etapów,
+  \item \texttt{ForestGenerator} -- generowanie elementów otoczenia.
+\end{itemize}
+
+\section{Struktura folderów i organizacja kodu}
+
+Główna część projektu znajduje się w folderze \texttt{Assets}, który jest standardowym katalogiem wykorzystywanym przez Unity. W folderze tym umieszczono skrypty C\#, sceny, modele, animacje, materiały oraz dodatkowe zasoby użyte w projekcie.
+
+Sceny gry znajdują się w katalogu \texttt{Assets/Scenes}. Zawierają one między innymi menu główne, obozowisko oraz sceny walki. Skrypty C\# zostały umieszczone bezpośrednio w folderze \texttt{Assets}, dzięki czemu są łatwo dostępne podczas pracy nad projektem. Dodatkowe zasoby, takie jak modele postaci, animacje i materiały, znajdują się w osobnych folderach utworzonych przez Unity lub importowane pakiety.
+
+Kod został podzielony na klasy zgodnie z odpowiedzialnością poszczególnych elementów. Oznacza to, że jedna klasa odpowiada za konkretny fragment działania gry, na przykład zdrowie przeciwnika, ruch gracza albo tworzenie lasu. Taki podział zwiększa czytelność projektu i ułatwia wyszukiwanie błędów.
+
+\section{Zastosowane rozwiązania projektowe}
+
+W projekcie wykorzystano podejście komponentowe charakterystyczne dla Unity. Oznacza to, że zachowanie obiektów gry wynika z przypisanych do nich komponentów i skryptów. Przykładowo gracz posiada skrypty odpowiedzialne za ruch, zdrowie oraz atak, natomiast przeciwnik posiada skrypt zdrowia i skrypt sterujący podążaniem za graczem.
+
+W kodzie zastosowano również zasadę pojedynczej odpowiedzialności. Poszczególne klasy wykonują konkretne zadania, dzięki czemu kod jest prostszy do zrozumienia. Przykładem jest klasa \texttt{HealthSystem}, która odpowiada za punkty zdrowia przeciwnika, przyjmowanie obrażeń i obsługę śmierci.
+
+\begin{lstlisting}[caption={Fragment klasy HealthSystem odpowiedzialny za przyjmowanie obrażeń},label={lst:health-system}]
+public void TakeDamage(int damageAmount)
+{
+    if (isDead)
+    {
+        return;
+    }
+
+    currentHealth -= damageAmount;
+    healthBar.SetHealth(currentHealth, maxHealth);
+
+    if (currentHealth <= 0)
+    {
+        Die();
+    }
+}
+\end{lstlisting}
+
+\clearpage
+
+Osobnym elementem architektury jest klasa \texttt{GameManager}, która pełni funkcję prostego menedżera postępu poziomu. Klasa ta zlicza pokonanych przeciwników i po osiągnięciu wymaganego wyniku odblokowuje kolejny etap gry.
+
+\begin{lstlisting}[caption={Zliczanie pokonanych przeciwników w klasie GameManager},label={lst:game-manager-enemy-died}]
+public void EnemyDied()
+{
+    if (levelCompleted)
+    {
+        return;
+    }
+
+    defeatedEnemies++;
+
+    if (defeatedEnemies >= requiredEnemyKills)
+    {
+        CompleteLevel();
+    }
+}
+\end{lstlisting}
+
+\section{Walidacja danych i zabezpieczenia logiki}
+
+Projekt nie wykorzystuje formularzy ani danych wprowadzanych przez użytkownika w klasycznym znaczeniu, dlatego walidacja danych polega głównie na zabezpieczeniu logiki gry przed niepoprawnym stanem obiektów. W wielu miejscach kod sprawdza, czy dana referencja istnieje, zanim zostanie użyta. Dzięki temu gra nie próbuje wykonywać operacji na obiektach, których nie ma w scenie.
+
+Przykładem zabezpieczenia jest sprawdzanie, czy przeciwnik nie został już wcześniej pokonany. Zmienna \texttt{isDead} w klasie \texttt{HealthSystem} chroni przed sytuacją, w której jeden przeciwnik zostałby policzony jako pokonany więcej niż jeden raz, na przykład po trafieniu kilkoma pociskami w bardzo krótkim czasie.
+
+Podobne zabezpieczenie zastosowano w portalu prowadzącym do kolejnego poziomu. Przed załadowaniem sceny sprawdzane jest, czy obiekt wchodzący w portal jest graczem oraz czy nazwa sceny docelowej nie jest pusta.
+
+\begin{lstlisting}[caption={Walidacja wejścia do portalu},label={lst:level-exit-portal}]
+private void OnTriggerEnter(Collider other)
+{
+    if (other.gameObject.name != "Player" || string.IsNullOrWhiteSpace(targetSceneName))
+    {
+        return;
+    }
+
+    requestedLevelVariant = targetLevelVariant;
+    SceneManager.LoadScene(targetSceneName);
+}
+\end{lstlisting}
+
+\clearpage
+
+\section{Obsługa błędów i wyjątków}
+
+W projekcie nie zastosowano rozbudowanego systemu wyjątków, ponieważ większość mechanik gry działa bezpośrednio w środowisku Unity i opiera się na obecności obiektów w scenie. Obsługa potencjalnych problemów została zrealizowana głównie przez instrukcje warunkowe, sprawdzanie referencji oraz komunikaty diagnostyczne.
+
+Do prostego informowania o zdarzeniach wykorzystano funkcję \texttt{Debug.Log}, na przykład podczas pokonania przeciwnika. W praktyce pozwala to śledzić przebieg działania gry w konsoli Unity i szybciej odnajdywać błędy podczas testowania projektu.

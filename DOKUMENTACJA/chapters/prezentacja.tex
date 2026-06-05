@@ -1,0 +1,101 @@
+\chapter{Prezentacja warstwy użytkowej projektu}
+
+\section{Menu główne}
+
+Pierwszym ekranem widocznym po uruchomieniu gry jest menu główne. Umożliwia ono rozpoczęcie rozgrywki i pełni funkcję prostego punktu startowego aplikacji. Dzięki temu użytkownik nie trafia od razu do sceny walki, lecz rozpoczyna grę w uporządkowany sposób.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/menu-glowne.png}
+  \caption{Widok menu głównego gry}
+  \label{fig:menu-glowne}
+\end{figure}
+
+\section{Scena obozowiska i interakcja z NPC}
+
+Po rozpoczęciu gry gracz trafia do sceny obozowiska. Znajduje się tam postać NPC oraz portal prowadzący do dalszej części rozgrywki. Obozowisko pełni funkcję spokojniejszego etapu wprowadzającego, w którym gracz może zapoznać się z otoczeniem przed walką.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/obozowisko-npc.png}
+  \caption{Scena obozowiska z postacią NPC i portalem}
+  \label{fig:obozowisko-npc}
+\end{figure}
+
+\section{Dialog z NPC}
+
+Interakcja z NPC została zrealizowana za pomocą dymku tekstowego pojawiającego się nad postacią. Dialog pełni funkcję informacyjną oraz odblokowuje możliwość przejścia przez portal. Rozwiązanie to sprawia, że gracz otrzymuje prosty kontekst fabularny przed rozpoczęciem walki.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/dialog-npc.png}
+  \caption{Dialog z NPC odblokowujący dalszą część rozgrywki}
+  \label{fig:dialog-npc}
+\end{figure}
+
+\section{Portal i komunikat zablokowania}
+
+Portal w obozowisku początkowo jest zablokowany. Jeżeli gracz podejdzie do niego bez wcześniejszej rozmowy z NPC, nad portalem pojawia się komunikat informujący o warunku odblokowania przejścia. Mechanika ta pozwala kontrolować kolejność zdarzeń w grze.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/portal-zablokowany.png}
+  \caption{Komunikat informujący o zablokowanym portalu}
+  \label{fig:portal-zablokowany}
+\end{figure}
+
+\clearpage
+
+\section{Walka z przeciwnikami}
+
+Główna część rozgrywki polega na walce z przeciwnikami. Gracz atakuje z dystansu, a przeciwnicy podążają za nim i próbują zadać mu obrażenia. Nad postaciami widoczne są paski zdrowia, które ułatwiają ocenę sytuacji podczas walki.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/walka-hp.png}
+  \caption{Walka z przeciwnikami oraz widocznymi paskami zdrowia}
+  \label{fig:walka-hp}
+\end{figure}
+
+\section{Awans postaci}
+
+Po pokonaniu wymaganej liczby przeciwników gracz otrzymuje komunikat o awansie. Informacja pojawia się nad postacią, dzięki czemu jest dobrze widoczna i bezpośrednio powiązana z bohaterem. Awans odblokowuje kolejne ulepszenia, takie jak podwójny strzał lub szybsze strzelanie.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/level-up.png}
+  \caption{Komunikat awansu postaci po ukończeniu etapu}
+  \label{fig:level-up}
+\end{figure}
+
+\clearpage
+
+\section{Drugi poziom walki}
+
+Drugi etap walki zawiera większą liczbę przeciwników. Dzięki temu gracz może wykorzystać zdobyte wcześniej ulepszenie i sprawdzić je w trudniejszej sytuacji. Po pokonaniu wszystkich wymaganych przeciwników odblokowywany jest kolejny portal prowadzący do etapu końcowego.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/level2-szkielety.png}
+  \caption{Drugi etap walki z większą liczbą przeciwników}
+  \label{fig:level2-szkielety}
+\end{figure}
+
+\section{Etap końcowy z bossami}
+
+Końcowy etap gry przedstawia walkę z bossami. Przeciwnicy tego typu atakują gracza dystansowo, co odróżnia ich od zwykłych szkieletów podążających za postacią. Etap końcowy stanowi podsumowanie rozgrywki i wykorzystuje wcześniej zdobyte ulepszenia postaci.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/bossowie.png}
+  \caption{Końcowy etap gry z bossami atakującymi gracza}
+  \label{fig:bossowie}
+\end{figure}
+
+\clearpage
+
+\section{Przykładowy scenariusz działania aplikacji}
+
+Przykładowy scenariusz działania aplikacji rozpoczyna się od uruchomienia gry i wybrania opcji rozpoczęcia rozgrywki w menu głównym. Następnie gracz trafia do obozowiska, gdzie rozmawia z NPC. Po rozmowie portal zostaje odblokowany i umożliwia przejście do pierwszej sceny walki.
+
+W trakcie walki gracz pokonuje przeciwników, obserwując paski zdrowia i unikając obrażeń. Po ukończeniu pierwszego etapu otrzymuje awans oraz ulepszenie postaci. Następnie przechodzi do drugiego poziomu, gdzie walczy z większą liczbą przeciwników. Po kolejnym awansie uruchamiany jest etap końcowy, w którym gracz mierzy się z bossami atakującymi z dystansu.

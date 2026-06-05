@@ -1,0 +1,112 @@
+%==============================================================================
+% Dokumentacja projektu z programowania obiektowego
+%==============================================================================
+
+\documentclass{urdpl}
+
+\usepackage[main=polish,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codegreen}{rgb}{0,0.55,0}
+
+\lstdefinestyle{csharpstyle}{
+  language=[Sharp]C,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=6pt,
+  showstringspaces=false,
+  keywordstyle=\color{blue},
+  commentstyle=\color{codegreen},
+  stringstyle=\color{red}
+}
+
+\lstset{style=csharpstyle}
+\renewcommand{\lstlistingname}{Listing}
+\renewcommand{\lstlistlistingname}{Spis listingów}
+
+%------------------------------------------------------------------------------
+% Dane strony tytulowej
+%------------------------------------------------------------------------------
+\author{Patryk Zajączkowski}
+\shortauthor{P. Zajączkowski}
+\noAlbum{134988}
+
+\titlePL{Implementacja logiki i mechaniki gry Action-RPG w środowisku Unity 3D}
+\titleEN{Implementation of Logic and Mechanics of an Action-RPG Game in Unity 3D}
+
+\shorttitlePL{Gra Action-RPG w Unity 3D}
+\shorttitleEN{Action-RPG Game in Unity 3D}
+
+\thesistype{Programowanie obiektowe w C\#}
+\thesisDone{Prowadząca zajęcia: }
+\supervisor{mgr inż. Ewa Żasławska}
+
+\degreeprogramme{Informatyka}
+\date{2026}
+
+\department{Instytut Informatyki}
+\faculty{Wydział Nauk Ścisłych i Technicznych}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+\brokenpenalty=10000\relax
+\raggedbottom
+
+\begin{document}
+
+\titlepages
+
+\cleardoublepage
+\selectlanguage{polish}
+\include{chapters/abstract-pl}
+
+\cleardoublepage
+\selectlanguage{english}
+\include{chapters/abstract-en}
+
+\cleardoublepage
+\selectlanguage{polish}
+\tableofcontents
+
+\include{chapters/wprowadzenie}
+\include{chapters/wymagania-systemowe}
+\include{chapters/architektura}
+\include{chapters/technologie}
+\include{chapters/model-danych}
+\include{chapters/implementacja}
+\include{chapters/prezentacja}
+\include{chapters/harmonogram}
+\include{chapters/instrukcja}
+\include{chapters/podsumowanie}
+\include{chapters/bibliografia}
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Spis rysunków}
+\listoffigures
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Spis tabel}
+\listoftables
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Spis listingów}
+\lstlistoflistings
+
+\cleardoublepage
+\thispagestyle{empty}
+\begin{center}
+  \includegraphics[width=\textwidth,height=0.95\textheight,keepaspectratio]{oswiadczenie.png}
+\end{center}
+
+\end{document}

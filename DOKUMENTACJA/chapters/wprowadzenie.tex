@@ -1,0 +1,33 @@
+\chapter{Wprowadzenie i analiza problemu}
+
+\section{Opis problemu}
+
+Tworzenie gry komputerowej wymaga połączenia wielu elementów technicznych w jeden działający system. Nawet prosty prototyp gry typu Action-RPG musi obsługiwać sterowanie postacią, walkę, przeciwników, zdrowie gracza i przeciwników, przechodzenie pomiędzy scenami oraz podstawowy interfejs użytkownika. Każdy z tych elementów powinien działać samodzielnie, ale jednocześnie współpracować z pozostałymi częściami projektu.
+
+Analizowanym problemem jest przygotowanie gry w środowisku Unity 3D w taki sposób, aby jej logika była czytelna, podzielona na klasy i możliwa do dalszej rozbudowy. W projekcie ważne było nie tylko samo utworzenie sceny gry, ale także zaprogramowanie zachowań obiektów, takich jak gracz, przeciwnicy, NPC, portal, pociski oraz system zarządzający postępem rozgrywki.
+
+\section{Cel projektu}
+
+Celem projektu było zaprojektowanie i zaimplementowanie prostej gry typu Action-RPG z wykorzystaniem języka C\# oraz silnika Unity. Projekt miał pokazać praktyczne zastosowanie programowania obiektowego w grze komputerowej, między innymi poprzez podział logiki na osobne skrypty odpowiedzialne za konkretne zadania.
+
+Gra została przygotowana jako działający prototyp zawierający menu główne, scenę obozowiska, rozmowę z NPC, portal prowadzący do walki, przeciwników, bossów, paski zdrowia, awans postaci oraz kolejne etapy rozgrywki. Istotnym celem było również stworzenie projektu, który można zaprezentować jako samodzielną aplikację wykonaną w Unity.
+
+\section{Zakres funkcjonalności}
+
+Zakres projektu obejmuje podstawowe mechaniki charakterystyczne dla prostych gier Action-RPG. Gracz może poruszać się po scenie, atakować przeciwników z dystansu, otrzymywać obrażenia oraz przechodzić pomiędzy etapami gry. W projekcie zaimplementowano również przeciwników podążających za graczem oraz bossów atakujących pociskami.
+
+Ważną częścią gry jest system zdrowia, który obejmuje punkty życia gracza i przeciwników oraz paski zdrowia widoczne nad postaciami. Po pokonaniu wymaganej liczby przeciwników gracz otrzymuje komunikat o awansie, a następnie odblokowywany jest portal prowadzący do kolejnego etapu. Projekt zawiera także prosty dialog z NPC, który pełni funkcję fabularnego wprowadzenia do walki.
+
+Dodatkowo w projekcie zastosowano generowanie elementów otoczenia w postaci lasu. Funkcja ta pozwala urozmaicić scenę i sprawia, że obszar poza główną częścią planszy wygląda pełniej podczas prezentacji gry.
+
+\clearpage
+
+\section{Przegląd podobnych rozwiązań}
+
+Projekt jest inspirowany rozwiązaniami spotykanymi w grach typu Action-RPG. Podobne produkcje wykorzystują widok z góry lub kamerę zbliżoną do izometrycznej, walkę w czasie rzeczywistym, przeciwników rozmieszczonych na mapie oraz rozwój postaci w trakcie rozgrywki. Omawiane gry stanowią jedynie punkt odniesienia pod względem rodzaju rozgrywki i zastosowanych mechanik. Projekt nie ma na celu odtworzenia ich skali ani poziomu złożoności, lecz przygotowanie uproszczonego prototypu pokazującego podstawowe rozwiązania charakterystyczne dla gatunku Action-RPG.
+
+Pierwszym przykładem podobnego rozwiązania jest seria \textit{Diablo}. Gry z tej serii wykorzystują kamerę przedstawiającą świat z góry, walkę z licznymi przeciwnikami, rozwój postaci oraz przechodzenie przez kolejne obszary. W projekcie zastosowano podobne założenia w uproszczonej formie, takie jak walka z przeciwnikami, bossowie, portal oraz awans postaci po ukończeniu etapu.
+
+Drugim przykładem jest \textit{Path of Exile}, czyli gra Action-RPG oparta na walce, rozwoju bohatera i eksploracji kolejnych lokacji. Podobieństwo do wykonanego projektu dotyczy przede wszystkim ogólnego typu rozgrywki, walki dystansowej, przeciwników atakujących gracza oraz przechodzenia przez kolejne etapy.
+
+Trzecim przykładem jest \textit{Torchlight}. Gra ta również wykorzystuje widok z góry, prostą i czytelną walkę, przeciwników oraz rozwój postaci. W porównaniu z większymi produkcjami jest dobrym punktem odniesienia dla uproszczonego projektu, ponieważ pokazuje, że gra Action-RPG może opierać się na przejrzystych mechanikach i czytelnej prezentacji świata.

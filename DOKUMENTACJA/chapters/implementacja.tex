@@ -1,0 +1,173 @@
+\chapter{Implementacja aplikacji}
+
+\section{Najważniejsze moduły systemu}
+
+Implementacja aplikacji została podzielona na moduły odpowiadające konkretnym elementom rozgrywki. Dzięki temu kod jest czytelniejszy, a poszczególne klasy można analizować niezależnie. Najważniejsze moduły systemu dotyczą sterowania graczem, systemu walki, zdrowia postaci, przeciwników, przechodzenia pomiędzy etapami oraz generowania elementów otoczenia.
+
+Za ruch postaci odpowiada klasa \texttt{PlayerController}, natomiast ataki gracza obsługuje \texttt{AttackSystem}. Punkty zdrowia gracza i przeciwników są obsługiwane przez klasy \texttt{PlayerHealth} oraz \texttt{HealthSystem}. Paski zdrowia są prezentowane przez klasę \texttt{HealthBar}. Zachowanie przeciwników zostało rozdzielone na prostych przeciwników podążających za graczem oraz bossów atakujących dystansowo.
+
+Za postęp poziomu odpowiada \texttt{GameManager}. Klasa ta zlicza pokonanych przeciwników, wyświetla komunikat o awansie oraz tworzy portal do kolejnego etapu. Dodatkowe klasy, takie jak \texttt{NPC}, \texttt{Portal}, \texttt{Level2Setup}, \texttt{Level3Setup} i \texttt{ForestGenerator}, odpowiadają za dialog, przechodzenie między scenami, konfigurację etapów i generowanie otoczenia.
+
+\section{Logika działania aplikacji}
+
+Rozgrywka rozpoczyna się w menu głównym. Po wybraniu rozpoczęcia gry gracz trafia do sceny obozowiska. W obozowisku znajduje się NPC oraz portal. Portal początkowo jest zablokowany, a jego odblokowanie następuje po rozmowie z NPC. Dzięki temu gracz otrzymuje prosty cel przed rozpoczęciem walki.
+
+Po przejściu przez portal uruchamiana jest scena walki. Gracz walczy z przeciwnikami, korzystając z ataku dystansowego. Po pokonaniu wymaganej liczby przeciwników wyświetlany jest komunikat o awansie, a postać otrzymuje ulepszenie. Następnie tworzony jest portal prowadzący do kolejnego etapu. Drugi poziom zawiera większą liczbę przeciwników, a końcowy etap konfigurowany jest przez skrypt \texttt{Level3Setup}, który przygotowuje walkę z bossami.
+
+Ogólny przebieg działania gry można przedstawić następująco:
+
+\begin{center}
+\texttt{MainMenu -> Obozowisko -> Walka -> Level2 -> Etap końcowy}
+\end{center}
+
+\clearpage
+
+\section{System walki i rozwój postaci}
+
+System walki został zaimplementowany w klasie \texttt{AttackSystem}. Gracz może atakować przeciwników, a po ukończeniu kolejnych etapów otrzymuje ulepszenia. Pierwszym ulepszeniem jest podwójny strzał, a drugim skrócenie czasu odnowienia ataku. Dzięki temu rozwój postaci jest prosty, ale widoczny podczas rozgrywki.
+
+\begin{lstlisting}[caption={Fragment systemu podwójnego strzału},label={lst:double-shot}]
+if (doubleShotUnlocked)
+{
+    Vector3 leftSpawnPosition = spawnPosition - transform.right * doubleShotSideOffset;
+    Vector3 rightSpawnPosition = spawnPosition + transform.right * doubleShotSideOffset;
+
+    Shoot(leftSpawnPosition, transform.rotation * Quaternion.Euler(0f, -doubleShotAngle, 0f));
+    Shoot(rightSpawnPosition, transform.rotation * Quaternion.Euler(0f, doubleShotAngle, 0f));
+}
+else
+{
+    Shoot(spawnPosition, transform.rotation);
+}
+\end{lstlisting}
+
+Odblokowanie ulepszeń odbywa się przez metody klasy \texttt{AttackSystem}. Zastosowano również zmienne statyczne, dzięki którym zdobyte ulepszenia mogą zostać zachowane po przejściu do kolejnej sceny.
+
+\begin{lstlisting}[caption={Odblokowanie ulepszeń ataku gracza},label={lst:attack-upgrades}]
+public void UnlockDoubleShot()
+{
+    doubleShotUnlocked = true;
+    doubleShotUnlockedGlobally = true;
+}
+
+public void UnlockFastShooting()
+{
+    fastShootingUnlockedGlobally = true;
+    shootCooldown = Mathf.Min(shootCooldown, FastShootCooldown);
+}
+\end{lstlisting}
+
+\clearpage
+
+\section{Zarządzanie poziomami}
+
+Zarządzanie postępem poziomu zostało umieszczone w klasie \texttt{GameManager}. Po pokonaniu wymaganej liczby przeciwników poziom zostaje uznany za ukończony. Następnie wyświetlany jest komunikat nad postacią gracza, odblokowywane jest ulepszenie oraz tworzony jest portal do kolejnego etapu.
+
+\begin{lstlisting}[caption={Ukończenie poziomu i odblokowanie przejścia dalej},label={lst:complete-level}]
+private void CompleteLevel()
+{
+    levelCompleted = true;
+    ShowFloatingTextOverPlayer(levelUpText, 2f);
+    UnlockPlayerUpgrade();
+
+    if (!string.IsNullOrWhiteSpace(nextLevelSceneName))
+    {
+        CreateNextLevelPortal();
+    }
+}
+\end{lstlisting}
+
+Portal do następnego poziomu jest tworzony dynamicznie w trakcie działania gry. Dzięki temu nie musi znajdować się w scenie od początku, a gracz widzi go dopiero po spełnieniu warunku ukończenia etapu.
+
+\section{Realizacja operacji CRUD w grze}
+
+Projekt nie realizuje klasycznego CRUD na bazie danych, ponieważ jest grą stworzoną w Unity. Operacje tworzenia, odczytu, aktualizacji i usuwania zostały jednak zrealizowane na poziomie obiektów gry oraz komponentów. Takie podejście odpowiada charakterowi projektu i pozwala pokazać, że aplikacja zarządza stanem obiektów w trakcie rozgrywki.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Operacja} & \textbf{Realizacja w projekcie} \\
+\hline
+Create & generowanie drzew, pocisków, portali i przeciwników \\
+\hline
+Read & odczyt HP, liczby pokonanych przeciwników i stanu NPC \\
+\hline
+Update & zmiana HP, aktualizacja paska zdrowia i ulepszeń gracza \\
+\hline
+Delete & usuwanie przeciwników, pocisków i komunikatów \\
+\hline
+\end{tabular}
+\caption{Realizacja operacji CRUD na poziomie obiektów gry}
+\label{tab:crud-gra}
+\end{table}
+
+\clearpage
+
+Przykładem operacji typu Create jest generowanie lasu. Skrypt usuwa poprzednio wygenerowany las, tworzy obiekt nadrzędny, a następnie dodaje kolejne drzewa w losowych pozycjach poza głównym obszarem gry.
+
+\begin{lstlisting}[caption={Generowanie elementów otoczenia w klasie ForestGenerator},label={lst:forest-create}]
+public void GenerateForest()
+{
+    ClearForest();
+    CreateMaterials();
+
+    Transform forestRoot = new GameObject(GeneratedRootName).transform;
+    forestRoot.SetParent(transform);
+    forestRoot.localPosition = Vector3.zero;
+
+    Random.InitState(seed);
+
+    for (int i = 0; i < treeCount; i++)
+    {
+        Vector3 position = GetRandomForestPosition();
+        CreateTree(forestRoot, position, i + 1);
+    }
+}
+\end{lstlisting}
+
+\section{Logowanie i autoryzacja}
+
+Projekt nie posiada mechanizmu logowania ani autoryzacji. Wynika to z założeń aplikacji, która jest lokalną grą jednoosobową i nie korzysta z kont użytkowników, serwera ani bazy danych. Dostęp do funkcji gry nie zależy od roli użytkownika, lecz od postępu rozgrywki.
+
+Zamiast autoryzacji zastosowano proste warunki logiczne. Przykładem jest portal w obozowisku, który przepuszcza gracza dopiero po rozmowie z NPC. Mechanizm ten nie pełni roli zabezpieczenia użytkownika, lecz kontroluje kolejność zdarzeń w grze.
+
+\begin{lstlisting}[caption={Warunek odblokowania portalu po rozmowie z NPC},label={lst:portal-npc}]
+private void OnTriggerEnter(Collider other)
+{
+    if (other.gameObject.name != "Player")
+    {
+        return;
+    }
+
+    if (NPC.hasSpoken)
+    {
+        SceneManager.LoadScene(fightSceneName);
+        return;
+    }
+
+    ShowLockedMessage();
+}
+\end{lstlisting}
+
+\clearpage
+
+\section{Organizacja nawigacji}
+
+Nawigacja w aplikacji została oparta na scenach Unity oraz portalach. Gracz nie wybiera poziomów z listy, lecz przechodzi przez przygotowaną kolejność etapów. Menu główne prowadzi do obozowiska, obozowisko prowadzi do pierwszej walki, a kolejne portale przenoszą gracza do następnych etapów.
+
+W końcowym etapie nie zastosowano osobnej sceny \texttt{Level3}. Zamiast tego końcowy wariant rozgrywki jest konfigurowany programowo przez skrypt \texttt{Level3Setup}. Rozwiązanie to pozwala wykorzystać istniejącą scenę walki i zmienić jej zawartość w zależności od postępu gracza.
+
+\section{Interfejs użytkownika}
+
+Interfejs użytkownika obejmuje elementy menu, paski zdrowia, komunikaty nad postacią oraz dymki tekstowe. Paski zdrowia informują gracza o stanie jego postaci oraz przeciwników. Komunikat \texttt{LVL UP} pojawia się nad graczem po ukończeniu poziomu i informuje o zdobyciu ulepszenia.
+
+Dialog z NPC i komunikat blokady portalu zostały wyświetlone w świecie gry jako dymki. Dzięki temu gracz otrzymuje informację bezpośrednio przy obiekcie, którego dotyczy interakcja. Takie rozwiązanie jest czytelne i pasuje do gry z kamerą ustawioną nad planszą.
+
+\section{Stylizacja i responsywność}
+
+W projekcie nie występuje responsywność w znaczeniu typowym dla stron internetowych. Zamiast tego ważne było zachowanie czytelności obrazu w oknie gry. Kamera została ustawiona tak, aby gracz widział swoją postać, przeciwników i najważniejsze elementy otoczenia. Paski zdrowia i komunikaty są umieszczone nad obiektami, dzięki czemu pozostają powiązane z konkretnymi postaciami.
+
+Stylizacja projektu opiera się na prostych, czytelnych elementach. Las uzupełnia puste obszary sceny, portal wyróżnia się efektem wizualnym, a paski zdrowia mają kontrastowe kolory. Celem nie było stworzenie rozbudowanej oprawy graficznej, lecz przygotowanie czytelnego prototypu, w którym gracz łatwo rozumie aktualny stan rozgrywki.

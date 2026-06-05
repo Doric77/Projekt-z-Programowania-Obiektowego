@@ -1,0 +1,57 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# IDE/editor files
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+.vsconfig
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# LaTeX generated files
+DOKUMENTACJA/*.aux
+DOKUMENTACJA/*.bbl
+DOKUMENTACJA/*.bcf
+DOKUMENTACJA/*.blg
+DOKUMENTACJA/*.log
+DOKUMENTACJA/*.lof
+DOKUMENTACJA/*.lol
+DOKUMENTACJA/*.lot
+DOKUMENTACJA/*.out
+DOKUMENTACJA/*.run.xml
+DOKUMENTACJA/*.synctex.gz
+DOKUMENTACJA/*.toc
+DOKUMENTACJA/*-blx.bib
+DOKUMENTACJA/indent.log
+DOKUMENTACJA/.vscode/
+DOKUMENTACJA/figures/*.eps
+DOKUMENTACJA/figures/*-eps-converted-to.pdf
+DOKUMENTACJA/figures/ur.jpg
+DOKUMENTACJA/**/*.aux
+DOKUMENTACJA/**/*.log
+DOKUMENTACJA/**/*.out
+DOKUMENTACJA/chapters/Lab001.tex
+DOKUMENTACJA/chapters/chapter*.tex
+DOKUMENTACJA/src/
+DOKUMENTACJA/bibliografia.bib
+
+# Original documentation template kept locally
+BSZLatex/

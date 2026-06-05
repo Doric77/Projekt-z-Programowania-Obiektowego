@@ -1,0 +1,34 @@
+\chapter{Instrukcja uruchomienia projektu}
+
+\section{Wymagania systemowe}
+
+Do uruchomienia projektu wymagany jest komputer z systemem Windows oraz zainstalowanym środowiskiem Unity w wersji zgodnej z projektem. Projekt był przygotowywany w Unity 6, dlatego zalecane jest użycie tej samej lub kompatybilnej wersji silnika. Do edycji skryptów C\# można wykorzystać Visual Studio.
+
+Projekt powinien znajdować się w folderze zawierającym standardową strukturę projektu Unity, czyli katalogi \texttt{Assets}, \texttt{Packages} oraz \texttt{ProjectSettings}. Obecność tych folderów oznacza, że Unity będzie mogło poprawnie rozpoznać projekt.
+
+\section{Konfiguracja środowiska}
+
+Kod źródłowy projektu został udostępniony w repozytorium GitHub:
+\url{https://github.com/Doric77/Projekt-z-Programowania-Obiektowego.git}
+
+W celu skonfigurowania środowiska należy uruchomić Unity Hub i dodać projekt za pomocą opcji otwarcia istniejącego projektu. Należy wskazać folder główny \texttt{MiniDiablo}.
+
+Po otwarciu projektu Unity może rozpocząć importowanie zasobów. Po zakończeniu importu w projekcie powinny być dostępne sceny \texttt{MainMenu}, \texttt{Obozowisko}, \texttt{SampleScene} oraz \texttt{Level2}.
+
+\section{Uruchomienie aplikacji}
+
+Aplikację można uruchomić bezpośrednio z poziomu edytora Unity przyciskiem \texttt{Play}. Projekt rozpoczyna się od sceny menu głównego, z którego gracz przechodzi do obozowiska.
+
+\begin{enumerate}
+  \item Otworzyć projekt \texttt{MiniDiablo} w Unity.
+  \item Poczekać na zakończenie importowania zasobów.
+  \item Nacisnąć przycisk \texttt{Play}.
+\end{enumerate}
+
+\section{Informacje dotyczące bazy danych}
+
+Projekt nie korzysta z bazy danych. Stan gry jest przechowywany w obiektach sceny, komponentach Unity oraz zmiennych skryptów C\#. Z tego powodu nie jest wymagana konfiguracja połączenia z bazą danych, tworzenie tabel, wykonywanie migracji ani importowanie danych początkowych.
+
+\section{Dane logowania testowego}
+
+Aplikacja nie posiada mechanizmu logowania ani autoryzacji. Gra jest lokalnym projektem jednoosobowym, dlatego dane logowania testowego nie są wymagane. Dostęp do kolejnych etapów wynika z postępu rozgrywki, na przykład rozmowy z NPC lub pokonania wymaganej liczby przeciwników.

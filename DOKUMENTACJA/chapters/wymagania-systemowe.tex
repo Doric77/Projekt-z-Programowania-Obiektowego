@@ -1,0 +1,31 @@
+\chapter{Wymagania systemowe}
+
+\section{Wymagania funkcjonalne aplikacji}
+
+Wymagania funkcjonalne określają działania, które aplikacja powinna umożliwiać użytkownikowi oraz mechaniki, które powinny zostać obsłużone przez system gry. W przypadku projektu wykonanego w Unity wymagania te dotyczą przede wszystkim zachowania gracza, przeciwników, scen oraz elementów interfejsu.
+
+Gra powinna umożliwiać uruchomienie rozgrywki z poziomu menu głównego oraz przejście do sceny obozowiska. W obozowisku gracz powinien mieć możliwość poruszania się po planszy, podejścia do postaci NPC oraz rozpoczęcia dialogu. Po rozmowie z NPC portal powinien zostać odblokowany, umożliwiając przejście do sceny walki.
+
+Podczas walki gracz powinien móc sterować postacią oraz atakować przeciwników za pomocą strzał. Przeciwnicy powinni podążać za graczem i zadawać mu obrażenia po zbliżeniu się na odpowiednią odległość. W projekcie powinien działać również system bossów, którzy atakują gracza pociskami z dystansu.
+
+Aplikacja powinna obsługiwać system punktów zdrowia gracza i przeciwników. Stan zdrowia powinien być prezentowany za pomocą pasków zdrowia widocznych nad postaciami. Po pokonaniu przeciwnika powinien on zostać usunięty ze sceny, a licznik pokonanych przeciwników powinien zostać zwiększony.
+
+Po pokonaniu wymaganej liczby przeciwników gra powinna wyświetlać komunikat o awansie postaci oraz tworzyć portal prowadzący do kolejnego etapu. System rozwoju postaci powinien odblokowywać kolejne ulepszenia, takie jak podwójny strzał oraz skrócony czas odnowienia ataku. Dodatkowo projekt powinien generować elementy otoczenia w postaci lasu, który uzupełnia wygląd sceny.
+
+\section{Wymagania niefunkcjonalne}
+
+Wymagania niefunkcjonalne opisują sposób działania aplikacji, jej organizację oraz cechy wpływające na komfort użytkowania. Projekt powinien działać płynnie w środowisku Unity i umożliwiać uruchomienie gry bez konieczności wykonywania dodatkowej konfiguracji poza standardowym otwarciem projektu w edytorze.
+
+Sterowanie postacią powinno być proste i czytelne, a reakcje gry na działania użytkownika powinny być zrozumiałe. Interfejs powinien jasno informować gracza o stanie zdrowia oraz ważnych wydarzeniach, takich jak odblokowanie portalu lub awans na kolejny poziom. Komunikaty powinny być widoczne w świecie gry i nie powinny zasłaniać podstawowej rozgrywki.
+
+Kod projektu powinien być podzielony na osobne klasy i skrypty odpowiadające za konkretne elementy gry. Dzięki temu logika sterowania postacią, ataku, zdrowia, przeciwników, portali, dialogu oraz zarządzania etapami jest czytelniejsza i łatwiejsza do dalszej rozbudowy. Nazwy klas i obiektów powinny wskazywać ich przeznaczenie.
+
+Projekt powinien być możliwy do dalszego rozwijania. Oznacza to, że dodanie nowych przeciwników, poziomów, ulepszeń postaci lub elementów interfejsu nie powinno wymagać całkowitej przebudowy istniejącego kodu.
+
+\section{Założenia dotyczące działania systemu}
+
+Projekt został przygotowany jako jednoosobowa gra uruchamiana lokalnie na komputerze użytkownika. Aplikacja nie wykorzystuje kont użytkowników, logowania ani połączenia z serwerem. Nie zastosowano również bazy danych, ponieważ stan gry jest przechowywany bezpośrednio w obiektach, komponentach i scenach Unity.
+
+Założono, że gracz przechodzi przez przygotowaną kolejność etapów: menu główne, obozowisko, pierwszą scenę walki, drugi poziom oraz końcowy etap z bossami. Przejścia pomiędzy etapami odbywają się za pomocą portali, które są odblokowywane po spełnieniu określonych warunków, na przykład po rozmowie z NPC lub po pokonaniu wymaganej liczby przeciwników.
+
+Projekt nie ma na celu stworzenia pełnej komercyjnej gry, lecz działającego prototypu przedstawiającego podstawowe mechaniki charakterystyczne dla gatunku Action-RPG. Modele postaci, przeciwników i elementów otoczenia mogą pochodzić z gotowych zasobów, natomiast logika działania gry została zaimplementowana w języku C\#.

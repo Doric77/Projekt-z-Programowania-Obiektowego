@@ -1,0 +1,70 @@
+\chapter{Model danych gry}
+
+\section{Uzasadnienie braku klasycznej bazy danych}
+
+Projekt nie wykorzystuje klasycznej relacyjnej bazy danych, ponieważ jest jednoosobową grą tworzoną w środowisku Unity. Dane potrzebne do działania rozgrywki są przechowywane w obiektach sceny, komponentach Unity oraz zmiennych skryptów C\#. Takie rozwiązanie jest wystarczające dla prototypu gry, w którym stan rozgrywki jest potrzebny głównie podczas działania aplikacji.
+
+Zamiast projektu bazy danych przygotowano opis modelu danych gry. Obejmuje on najważniejsze obiekty występujące w projekcie, ich dane oraz zależności między nimi. Dzięki temu możliwe jest przedstawienie struktury systemu bez sztucznego dodawania bazy danych, która nie wynika z założeń projektu.
+
+\section{Opis modelu danych}
+
+Model danych gry opisuje obiekty i klasy, które przechowują najważniejsze informacje potrzebne do działania rozgrywki. W projekcie są to między innymi dane dotyczące gracza, przeciwników, punktów zdrowia, pocisków, portali, NPC oraz postępu poziomu.
+
+Klasyczny diagram ERD nie został przygotowany, ponieważ projekt nie posiada tabel, rekordów ani kluczy charakterystycznych dla relacyjnej bazy danych. Zamiast tego w tabeli \ref{tab:model-obiektow-gry} przedstawiono tabelaryczny model obiektów gry, który pokazuje najważniejsze klasy, przechowywane dane oraz powiązania pomiędzy elementami systemu.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Obiekt / klasa} & \textbf{Najważniejsze dane} & \textbf{Powiązania} \\
+\hline
+\texttt{Player} & pozycja, ruch & \texttt{PlayerController}, \texttt{PlayerHealth}, \texttt{AttackSystem} \\
+\hline
+\texttt{PlayerHealth} & punkty zdrowia & współpraca z paskiem zdrowia \\
+\hline
+\texttt{HealthBar} & wartość paska & prezentacja zdrowia postaci \\
+\hline
+\texttt{Enemy} & pozycja, prędkość & \texttt{EnemyFollow}, \texttt{HealthSystem} \\
+\hline
+\texttt{Boss} & cel, częstotliwość strzału & \texttt{BossShooter}, \texttt{HealthSystem} \\
+\hline
+\texttt{NPC} & stan rozmowy & odblokowanie portalu \\
+\hline
+\texttt{Portal} & scena docelowa & przejście do kolejnego etapu \\
+\hline
+\texttt{GameManager} & licznik przeciwników & awans poziomu i portal \\
+\hline
+\texttt{Arrow/Bullet} & obrażenia, kierunek & zadawanie obrażeń \\
+\hline
+\texttt{ForestGenerator} & liczba drzew, obszar & tworzenie otoczenia \\
+\hline
+\end{tabular}
+\caption{Model obiektów gry}
+\label{tab:model-obiektow-gry}
+\end{table}
+
+\clearpage
+
+\section{Relacje pomiędzy obiektami gry}
+
+Relacje w projekcie nie są relacjami tabel bazodanowych, lecz zależnościami pomiędzy obiektami i skryptami Unity. Gracz jest powiązany ze skryptami odpowiedzialnymi za ruch, zdrowie i atak. Przeciwnicy posiadają własny system zdrowia oraz skrypt podążania za graczem. Bossowie korzystają z systemu zdrowia oraz skryptu odpowiedzialnego za strzelanie pociskami.
+
+Klasa \texttt{GameManager} jest powiązana z przeciwnikami przez metodę wywoływaną po ich pokonaniu. Dzięki temu menedżer gry zlicza pokonanych przeciwników i po osiągnięciu wymaganego limitu tworzy portal do kolejnego etapu. Portal jest natomiast powiązany z systemem scen Unity, ponieważ odpowiada za załadowanie następnej sceny gry.
+
+Postać NPC jest powiązana z portalem w obozowisku. Rozmowa z NPC zmienia stan logiczny gry i umożliwia przejście do walki. Pasek zdrowia jest powiązany z obiektami posiadającymi system zdrowia, ponieważ prezentuje aktualny stan punktów życia w formie graficznej.
+
+\section{Integralność danych i spójność stanu gry}
+
+Integralność danych w projekcie jest zapewniana przez mechanizmy kontroli stanu obiektów. Przykładem jest zmienna \texttt{isDead} w klasie \texttt{HealthSystem}, która zapobiega wielokrotnemu naliczeniu śmierci tego samego przeciwnika. Jest to ważne szczególnie w sytuacji, gdy przeciwnik zostanie trafiony kilkoma pociskami w krótkim odstępie czasu.
+
+Spójność rozgrywki zapewnia również licznik pokonanych przeciwników w klasie \texttt{GameManager}. Portal do kolejnego etapu jest tworzony dopiero po osiągnięciu wymaganej liczby pokonanych przeciwników. Dzięki temu gracz nie może przejść do następnego poziomu przed zakończeniem aktualnego etapu.
+
+Kolejnym mechanizmem zabezpieczającym jest sprawdzanie referencji przed wykonaniem operacji na obiekcie. W wielu skryptach występują warunki sprawdzające, czy dany obiekt istnieje. Pozwala to ograniczyć błędy wynikające z braku obiektu w scenie lub nieprzypisanej referencji.
+
+\section{Normalizacja i migracje danych}
+
+Normalizacja w rozumieniu relacyjnych baz danych nie została wykonana, ponieważ projekt nie wykorzystuje tabel ani rekordów. Zamiast tego zastosowano podział odpowiedzialności pomiędzy klasy. Każda klasa przechowuje dane potrzebne do realizacji własnego zadania, na przykład \texttt{HealthSystem} przechowuje dane dotyczące zdrowia przeciwnika, a \texttt{GameManager} dane dotyczące postępu poziomu.
+
+Migracje bazy danych również nie występują, ponieważ aplikacja nie korzysta z bazy danych. Zmiany w modelu danych gry polegają na modyfikacji skryptów C\#, komponentów Unity lub ustawień obiektów w scenach. W przypadku rozbudowy projektu możliwe byłoby dodanie zapisu stanu gry do pliku lub bazy danych, jednak nie było to wymagane dla obecnej wersji prototypu.

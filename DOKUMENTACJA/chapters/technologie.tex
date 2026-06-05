@@ -1,0 +1,54 @@
+\chapter{Technologie wykorzystane w projekcie}
+
+\section{Silnik Unity 3D}
+
+Podstawowym środowiskiem wykorzystanym do realizacji projektu jest Unity 3D. Silnik został użyty do tworzenia scen, rozmieszczania obiektów, obsługi kamery, kolizji, materiałów, animacji oraz uruchamiania gry w trybie testowym. Dzięki Unity możliwe było połączenie gotowych modeli z własną logiką napisaną w języku C\#.
+
+Przykładowy widok projektu w edytorze Unity przedstawiono na rysunku \ref{fig:unity-editor}. Widoczne są na nim obiekty znajdujące się w scenie, okno hierarchii, panel projektu oraz podgląd przygotowanego poziomu gry.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/unity-editor.png}
+  \caption{Widok sceny gry oraz struktury obiektów w edytorze Unity 3D}
+  \label{fig:unity-editor}
+\end{figure}
+
+W projekcie Unity odpowiada również za organizację scen gry. Przygotowano między innymi menu główne, obozowisko oraz sceny walki. Przejścia pomiędzy etapami zostały zrealizowane przez system scen oraz skrypty obsługujące portale.
+
+\section{Język C\#}
+
+Język C\# został wykorzystany do implementacji logiki działania gry. Za jego pomocą przygotowano skrypty odpowiedzialne za sterowanie postacią, atakowanie przeciwników, obsługę zdrowia, działanie pasków zdrowia, dialog z NPC, przechodzenie przez portale, generowanie lasu oraz zarządzanie kolejnymi etapami rozgrywki.
+
+Wybór języka C\# wynika z jego integracji z Unity oraz z możliwości czytelnego zastosowania programowania obiektowego. Poszczególne mechaniki gry zostały podzielone na osobne klasy, dzięki czemu każda z nich odpowiada za określony fragment działania aplikacji.
+
+\section{Technologie interfejsu użytkownika}
+
+Interfejs użytkownika w projekcie został zrealizowany z wykorzystaniem mechanizmów dostępnych w Unity. Obejmuje on menu główne, paski zdrowia widoczne nad postaciami, komunikaty pojawiające się w świecie gry oraz teksty informujące gracza o ważnych zdarzeniach, takich jak odblokowanie portalu lub awans na kolejny poziom.
+
+Do prezentacji tekstów wykorzystano między innymi komponenty tekstowe Unity, w tym TextMeshPro. Dzięki temu możliwe było wyświetlanie komunikatów bezpośrednio nad postacią gracza lub w pobliżu obiektów, z którymi gracz wchodzi w interakcję. Takie rozwiązanie pasuje do charakteru gry, ponieważ najważniejsze informacje są widoczne w świecie gry, a nie tylko w oddzielnym panelu interfejsu.
+
+\section{Dostęp do danych i przechowywanie stanu gry}
+
+Projekt nie wykorzystuje klasycznej bazy danych ani zewnętrznego systemu przechowywania informacji. Wynika to z charakteru aplikacji, która jest jednoosobową grą uruchamianą lokalnie. Stan gry jest przechowywany bezpośrednio w obiektach sceny, komponentach Unity oraz zmiennych skryptów C\#.
+
+Przykładami przechowywanego stanu są punkty zdrowia gracza i przeciwników, liczba pokonanych przeciwników, informacja o odblokowaniu portalu oraz ulepszenia zdobywane po ukończeniu poziomu. Dane te są potrzebne wyłącznie podczas działania gry, dlatego zastosowanie bazy danych nie było konieczne.
+
+\section{Gotowe zasoby, modele i animacje}
+
+W projekcie wykorzystano gotowe zasoby graficzne i animacyjne, takie jak modele postaci, przeciwników, animacje oraz materiały. Zasoby te pełnią funkcję warstwy wizualnej projektu i pozwalają przedstawić działanie gry w bardziej czytelny sposób.
+
+Gotowe modele zostały użyte między innymi dla postaci gracza, NPC, szkieletów oraz bossów. Logika działania tych obiektów, czyli poruszanie się, atakowanie, przyjmowanie obrażeń i przechodzenie pomiędzy etapami, została zaimplementowana samodzielnie w skryptach C\#.
+
+\section{Narzędzia wykorzystane podczas pracy}
+
+Do przygotowania projektu wykorzystano środowisko Unity oraz edytor Visual Studio przeznaczony do pracy ze skryptami C\#. Unity służyło do budowy scen, testowania rozgrywki oraz przypisywania skryptów do obiektów. Visual Studio zostało wykorzystane do pisania i analizy kodu źródłowego.
+
+Do przygotowania dokumentacji wykorzystano LaTeX oraz TeXstudio. Dokumentacja została opracowana na podstawie osobnej kopii formatki, dzięki czemu możliwe jest stopniowe uzupełnianie kolejnych rozdziałów bez modyfikowania oryginalnego wzoru.
+
+\clearpage
+
+\section{Uzasadnienie wyboru technologii}
+
+Unity oraz C\# zostały wybrane, ponieważ umożliwiają szybkie tworzenie prototypów gier 3D oraz dobrze pokazują praktyczne zastosowanie programowania obiektowego. Silnik Unity zapewnia gotowe mechanizmy scen, obiektów, kolizji, animacji i kamery, natomiast C\# pozwala opisać zachowanie tych elementów za pomocą klas i metod.
+
+Zastosowanie gotowych modeli i animacji pozwoliło skupić się przede wszystkim na logice gry, czyli części najważniejszej z punktu widzenia przedmiotu programowanie obiektowe. Dzięki temu projekt pokazuje zarówno podstawowe mechaniki gry Action-RPG, jak i organizację kodu w postaci współpracujących ze sobą klas.
